@@ -1,6 +1,8 @@
 Task Manager REST API
 
-Task Manager application built using Python, Flask, MySQL, HTML, CSS, and JavaScript. It allows users to create, view, update, complete, and delete tasks through a web interface backed by REST API endpoints.
+Overview
+
+A task management application built using Python, Flask, MySQL, HTML, CSS, and JavaScript. It provides REST API endpoints and a lightweight web interface to create, retrieve, update, complete, and delete tasks.
 
 Features
 
@@ -10,16 +12,35 @@ Features
 - Mark tasks as completed or pending
 - Delete tasks
 - Validate input and handle API errors
-- Store task information in MySQL
+- Store task information in a MySQL database
 - Provide a lightweight web interface
+- Automated API testing using Pytest
 
 Technology Stack
 
-- Backend: Python, Flask
-- Database: MySQL
-- Frontend: HTML, CSS, JavaScript
-- API testing: Postman
-- Automated testing: Pytest
+Category| Technologies
+Programming Language| Python
+Backend Framework| Flask
+Database| MySQL
+Frontend| HTML, CSS, JavaScript
+API Testing| Postman
+Automated Testing| Pytest, pytest-cov
+Version Control| Git, GitHub
+
+Project Structure
+
+Task-Manager-API/
+│
+├── templates/
+│ └── index.html
+│
+├── app.py
+├── test_app.py
+├── requirements.txt
+├── schema.sql
+├── DATABASE_SCHEMA.md
+├── .gitignore
+└── README.md
 
 Database Schema
 
@@ -28,19 +49,19 @@ Database: "task_manager_db"
 Table: "tasks"
 
 Column| Type| Description
-"id"| INT| Auto-increment primary key
-"title"| VARCHAR(150)| Required task title
-"description"| TEXT| Optional task description
-"completed"| TINYINT(1)| Task status: 0 = Pending, 1 = Completed
-"created_at"| TIMESTAMP| Task creation timestamp
+id| INT| Auto-increment primary key
+title| VARCHAR(150)| Required task title
+description| TEXT| Optional task description
+completed| TINYINT(1)| Task status: 0 = Pending, 1 = Completed
+created_at| TIMESTAMP| Task creation timestamp
 
-See ""schema.sql"" (schema.sql) for the SQL setup and ""DATABASE_SCHEMA.md"" (DATABASE_SCHEMA.md) for schema documentation.
+The database setup is available in "schema.sql". Refer to "DATABASE_SCHEMA.md" for additional schema documentation.
 
 API Endpoints
 
-Base URL during local development: "http://127.0.0.1:5000"
+Base URL: "http://127.0.0.1:5000"
 
-Method| Endpoint| Purpose
+Method| Endpoint| Description
 GET| "/"| Check whether the API is running
 GET| "/db-check"| Check database connectivity
 GET| "/tasks"| Retrieve tasks
@@ -49,80 +70,98 @@ PUT| "/tasks/<task_id>"| Update task details or status
 DELETE| "/tasks/<task_id>"| Delete a task
 GET| "/ui"| Open the web interface
 
-Example: Create a task
+Example: Create a Task
 
 Request: "POST /tasks"
+
+Content-Type: "application/json"
+
+Request Body:
 
 {
   "title": "Learn Flask",
   "description": "Practice REST API development"
 }
 
-Use "Content-Type: application/json" when sending JSON request bodies.
-
 Setup and Installation
 
-Prerequisites
+1. Prerequisites
 
 - Python
 - MySQL Server
-- Git (optional, for version control)
+- Git
 
-1. Clone the repository
+2. Clone the Repository
 
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd YOUR_PROJECT_FOLDER
+git clone https://github.com/jayasuriya-ks/Task-Manager-API.git
+cd Task-Manager-API
 
-Replace the placeholders with your actual repository URL and project folder name.
-
-2. Create and activate a virtual environment
+3. Create a Virtual Environment
 
 python -m venv .venv
 
-On Windows:
+Activate the virtual environment on Windows:
 
 .venv\Scripts\activate
 
-3. Install dependencies
+4. Install Dependencies
 
 python -m pip install -r requirements.txt
 
-4. Configure environment variables
+5. Configure Environment Variables
 
-Create a local ".env" file in the project root. Add your own MySQL connection details:
+Create a ".env" file in the project root directory and configure your MySQL connection details:
 
 DB_HOST=localhost
+DB_PORT=3306
 DB_USER=your_mysql_username
 DB_PASSWORD=your_mysql_password
 DB_NAME=task_manager_db
 
-Do not upload ".env" or real database credentials to GitHub.
+Replace the example credentials with your own MySQL configuration.
 
-5. Create the database
+Note: Do not upload ".env" files or database credentials to GitHub.
 
-Run "schema.sql" in your MySQL client to create the database and table.
+6. Create the Database
 
-6. Start the application
+Execute "schema.sql" using your MySQL client to create the database and required table.
+
+7. Run the Application
 
 python app.py
 
-Open the web interface at "http://127.0.0.1:5000/ui".
+Open the web interface:
 
-Testing
+http://127.0.0.1:5000/ui
 
-Run the automated tests with:
+Testing and Results
+
+Run Automated Tests
+
+Execute the test suite:
 
 pytest
 
-API endpoints can also be tested using Postman.
+Generate Test Coverage Report
+
+pytest --cov=app --cov-report=term-missing
+
+Verified Results
+
+Metric| Result
+Automated Tests Passed| 32
+Test Coverage| 99%
+Test Framework| Pytest
+
+API endpoints can also be tested manually using Postman.
 
 Future Improvements
 
-- Add user authentication
+- Implement user authentication and authorization
 - Add task filtering and sorting
 - Improve task status indicators
 - Deploy the application online
 
 Author
 
-Developed as a backend development portfolio project to practise REST API development, SQL database integration, input validation, error handling, and automated testing.
+Developed as a backend development portfolio project to demonstrate REST API development, MySQL database integration, input validation, error handling, and automated testing.
